@@ -23,16 +23,14 @@ OOD-mean** accuracy (**+3.5** ScreenSpot-Pro, **+7.0** OSWorld-G, **+5.8**
 ScreenSpot-V2); the fully self-referential self-EMA variant nearly matches
 the 4B teacher (**65.2 vs 66.3** OOD-mean).
 
-The full technical report mapping every paper claim to code is in
-[REPORT.md](REPORT.md); the paper itself is in [paper/](paper/)
-(`windom_paper.pdf`).
+The paper itself is in [paper/](paper/) (`windom_paper.pdf`); the corpus is
+documented in [data/README.md](data/README.md).
 
 ## Repository layout
 
 ```
 WinDOM/
 ├── README.md                  ← this file
-├── REPORT.md                  ← technical report: paper ↔ code mapping
 ├── pyproject.toml / requirements.txt
 ├── run_from_config.py         ← scraper pipeline entry point (config-driven)
 ├── paper/                     ← main.tex, main.bib, windom_paper.pdf, styles,
@@ -147,7 +145,7 @@ init:
 
 Each run saves `checkpoint-{50,100,...}` under `$CKPT_ROOT` and pushes to its
 `--hf-repo`. RL hyperparameters (num_generations=8, lr 2e-6, β=0, dapo loss,
-temperature 1.3) are in the launchers; see REPORT.md §(d).
+temperature 1.3) are in the launchers.
 
 ### 5. Evaluate
 
@@ -191,7 +189,7 @@ PYTHONPATH=src python3 src/windom/evaluation/test_official_prompt.py
 
 The WinDOM corpus was built in 6 stages (Playwright scene capture → DOM bbox
 scan → pixel filters → VLM labeling → VLM QA → rule-based cleanup), documented
-in [data/README.md](data/README.md) and REPORT.md §(b). **Note:** the final
+in [data/README.md](data/README.md). **Note:** the final
 harvester scripts were never committed to the source repository and are not
 included here (they must be recovered from the training cluster); the corpus
 itself is fully available on HuggingFace via step 1, and

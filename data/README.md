@@ -44,8 +44,7 @@ Records carry tags showing how the label was produced:
 
 The dataset was built in 6 stages by `16_collect_dataset.py`
 (**not included in this repository** — the final harvester scripts were never
-committed to the source repo and must be recovered from the training cluster;
-see REPORT.md §"Known gaps"):
+committed to the source repo and must be recovered from the training cluster):
 
 1. **Scene capture (Playwright)** — open N apps in a layout, take a screenshot per intermediate state
 2. **DOM bbox scan** (`13_full_dom_scan.py`, not included) — extract every visible interactable element + its bounding box, with per-app occlusion checks
