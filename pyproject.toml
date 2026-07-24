@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "windom"
+version = "1.0.0"
+description = "WinDOM: Self-Family Distillation for Small-Model GUI Grounding — corpus pipeline, SFD/GRPO training, and evaluation"
+readme = "README.md"
+requires-python = ">=3.9"
+keywords = ["GUI grounding", "vision-language models", "distillation", "GRPO", "reinforcement learning", "computer use"]
+dependencies = [
+    "playwright>=1.40",
+    "openai>=1.0",
+    "PyYAML>=6.0",
+    "tqdm>=4.65",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+# Training + evaluation stack (src/windom/). Install the torch
+# build matching your CUDA version from https://pytorch.org first if needed.
+training = [
+    "torch",
+    "transformers",
+    "trl",
+    "datasets",
+    "accelerate",
+    "huggingface_hub",
+    "wandb",
+]
+dev = ["pytest", "ruff", "mypy"]
+
+[project.scripts]
+webos-scrapper = "webos_scrapper.pipeline:main"
+windom = "windom.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

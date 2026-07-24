@@ -1,0 +1,22 @@
+{
+  "num_scenes": 500,
+  "scenes_with_bboxes": 500,
+  "total_bboxes": 53543,
+  "avg_bboxes_per_scene": 151.296,
+  "layout_distribution": {
+    "split2": 78,
+    "many_cascading": 71,
+    "mosaic": 116,
+    "corners": 115,
+    "cascading": 81,
+    "single": 39
+  },
+  "viewport_distribution": {
+    "(1680, 1050)": 124,
+    "(1920, 1200)": 129,
+    "(1920, 1080)": 132,
+    "(2560, 1440)": 115
+  },
+  "llm_used": false,
+  "llm_model": null
+}

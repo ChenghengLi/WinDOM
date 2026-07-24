@@ -1,0 +1,19 @@
+# ── Scraper / dataset pipeline (src/webos_scrapper, runners/) ────────────────
+playwright>=1.40.0
+openai>=1.0.0
+python-dotenv
+tqdm
+pyyaml
+
+# ── Training & evaluation (training/, evaluation/, scripts/) ─────────────────
+# Never pinned in the original research repo; versions below are lower bounds
+# only. Install the torch build matching your CUDA version if pip's default
+# does not fit (https://pytorch.org).
+torch
+transformers
+trl
+datasets
+accelerate
+huggingface_hub
+Pillow
+wandb          # optional; all launchers pass --wandb (drop if unwanted)

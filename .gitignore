@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# OS
+.DS_Store
+
+# Training / eval artifacts
+checkpoints/
+eval_results/
+wandb/
+.hf_cache/
+
+# Downloaded data (fetch via scripts/download_dataset.py and
+# scripts/download_eval_benchmarks.py)
+data/win11react_v42_500/
+!data/README.md
+!data/stats.json
+eval_benchmarks/
+outputs/

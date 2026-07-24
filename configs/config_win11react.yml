@@ -1,0 +1,83 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Win11 React — Offline CSS-selector trajectories (parallel)
+#
+# Uses 500 Playwright CSS-selector trajectories from trajectories.jsonl.
+# All 6 stages run via: python run_from_config.py configs/config_win11react.yml
+# ──────────────────────────────────────────────────────────────────────────────
+
+url: "http://localhost:5173/"
+output_dir: "./outputs/dataset_win11react"
+
+# Stage toggles
+skip_annotation:      false
+skip_rejection:       false
+skip_verification:    false
+skip_task_generation: false
+
+# ─── Crawler ─────────────────────────────────────────────────────────────────
+crawler:
+  browser:                "chromium"
+  viewport_width:         1280
+  viewport_height:        720
+  headless:               true
+  timeout_ms:             60000
+  page_load_wait_ms:      5000
+  wait_after_action_ms:   1000
+  double_click_delay_ms:  100
+  enable_right_click:     true
+  enable_double_click:    true
+  enable_keyboard:        true
+  screenshot_format:      "png"
+
+# ─── Trajectory (CSS-selector mode) ─────────────────────────────────────────
+trajectory:
+  num_trajectories:          500
+  max_steps_per_trajectory:  70
+  explore_interval:          3
+  max_explore_elements:      25
+  reset_between_trajectories: true
+  mode:                    "css"
+  trajectories_file:       "trajectories/win11_css_500.jsonl"
+
+# ─── LLM Annotator (step-level) ──────────────────────────────────────────────
+annotator:
+  model:       "openai/gpt-5-mini"
+  temperature: 0.3
+  max_tokens:  1024
+  max_diff_lines:             250
+  navigation_diff_threshold:  200
+
+# ─── LLM Exploration Annotator ───────────────────────────────────────────────
+exploration_annotator:
+  model:               "openai/gpt-5-mini"
+  temperature:         0.3
+  max_tokens:          512
+  batch_size:          8
+  max_parallel_batches: 16
+
+# ─── Rejection Filter ────────────────────────────────────────────────────────
+rejector:
+  min_axtree_nodes:      2
+  model:                 "openai/gpt-5-mini"
+  temperature:           0.1
+  rejection_percentile:  0.10
+
+# ─── Dual-LLM Verifier ───────────────────────────────────────────────────────
+verifier:
+  model_1:        "openai/gpt-5-mini"
+  model_2:        "openai/gpt-5-mini"
+  temperature_1:  0.1
+  temperature_2:  0.5
+  max_context_lines: 20
+  required_score:    2
+
+# ─── Task Generator ──────────────────────────────────────────────────────────
+task_generator:
+  coord_scale:          999
+  include_grounding:    true
+  include_captioning:   true
+
+# ─── Parallelism ─────────────────────────────────────────────────────────────
+parallel:
+  max_browser_agents: 10    # 10 parallel headless browsers
+  max_llm_workers:    15
